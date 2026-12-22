@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dia's Batch — Batch Cooking Afro-Occidental à domicile</title>
+  <style>
+    :root {
+      --bg-cream: #FAF5EC;
+      --bg-card: #FFFFFF;
+      --terracotta: #B84A27;
+      --terracotta-dark: #93381B;
+      --ochre: #C88A2E;
+      --forest: #234B30;
+      --cocoa: #2D1B12;
+      --text-muted: #5E4A3E;
+      --border-soft: #E6D8C5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--cocoa);
+      line-height: 1.5;
+    }
+
+    .afro-strip {
+      height: 14px;
+      width: 100%;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          var(--terracotta) 0px,
+          var(--terracotta) 10px,
+          var(--ochre) 10px,
+          var(--ochre) 20px,
+          var(--forest) 20px,
+          var(--forest) 30px,
+          var(--bg-cream) 30px,
+          var(--bg-cream) 40px
+        );
+      border-bottom: 2px solid var(--cocoa);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    header {
+      text-align: center;
+      padding: 28px 16px 24px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 16px;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 16px rgba(45, 27, 18, 0.05);
+    }
+
+    .logo {
+      width: 130px;
+      height: 130px;
+      object-fit: contain;
+      margin: 0 auto 12px;
+      display: block;
+      border-radius: 50%;
+    }
+
+    h1 { font-size: 2rem; color: var(--cocoa); margin-bottom: 6px; }
+    .subtitle { font-size: 1.05rem; color: var(--terracotta); font-weight: 600; margin-bottom: 14px; }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .badge {
+      background: var(--bg-cream);
+      border: 1px solid var(--ochre);
+      color: var(--cocoa);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      color: var(--cocoa);
+      text-align: center;
+      margin: 34px 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    h2::before, h2::after {
+      content: "";
+      height: 2px;
+      width: 48px;
+      background: linear-gradient(90deg, var(--ochre), var(--terracotta));
+      display: inline-block;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .plan-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(45, 27, 18, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .plan-header { padding: 12px; color: #fff; font-weight: 700; font-size: 1rem; }
+    .plan-header.terracotta { background: var(--terracotta); }
+    .plan-header.forest { background: var(--forest); }
+    .plan-header.ochre { background: var(--ochre); }
+
+    .plan-body { padding: 18px 16px; font-size: 0.95rem; color: var(--text-muted); }
+    .plan-cta { padding: 0 16px 18px; }
+
+    .info-bar {
+      background: var(--bg-card);
+      border: 1.5px dashed var(--ochre);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-top: 16px;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    .deadline-alert {
+      background: #FDF1EC;
+      border: 1.5px solid var(--terracotta);
+      color: var(--terracotta-dark);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-top: 12px;
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .visual-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .visual-card img {
+      max-width: 100%;
+      width: 680px;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      display: block;
+      margin: 0 auto 12px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .controls label { font-weight: 600; font-size: 0.95rem; }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--ochre);
+      background: var(--bg-cream);
+      color: var(--cocoa);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-cream);
+      color: var(--cocoa);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--terracotta);
+      color: #fff;
+      border-color: var(--terracotta);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+
+    .dish-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      cursor: pointer;
+    }
+
+    .dish-card.selected { border-color: var(--forest); background: #F4F9F5; }
+
+    .dish-card input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--forest);
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .dish-title { font-weight: 700; font-size: 0.96rem; color: var(--cocoa); margin-bottom: 3px; }
+    .dish-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-left: 6px;
+    }
+    .tag-afro { background: #FBE9E2; color: var(--terracotta); }
+    .tag-europe { background: #E9F2EC; color: var(--forest); }
+    .tag-gouter { background: #FBF1DF; color: #8A5B14; }
+    .dish-desc { font-size: 0.85rem; color: var(--text-muted); }
+
+    .summary-box {
+      background: var(--bg-card);
+      border: 2px solid var(--forest);
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 22px;
+    }
+
+    .summary-box h3 { color: var(--forest); margin-bottom: 10px; font-size: 1.15rem; }
+
+    .shopping-list {
+      columns: 2;
+      gap: 24px;
+      padding-left: 18px;
+      font-size: 0.9rem;
+      margin: 12px 0 18px;
+    }
+
+    @media (max-width: 640px) { .shopping-list { columns: 1; } }
+
+    .btn {
+      display: inline-block;
+      background: var(--terracotta);
+      color: #fff;
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-size: 0.93rem;
+    }
+
+    .btn:hover { background: var(--terracotta-dark); }
+    .btn-forest { background: var(--forest); }
+    .btn-forest:hover { background: #193723; }
+    .btn-outline {
+      background: transparent;
+      color: var(--cocoa);
+      border: 1.5px solid var(--ochre);
+    }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; justify-content: center; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .card h3 { color: var(--terracotta); margin-bottom: 12px; font-size: 1.1rem; }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+    }
+
+    .checklist-item input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--terracotta);
+      margin-top: 3px;
+    }
+
+    .chrono-row {
+      display: flex;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border-soft);
+      font-size: 0.92rem;
+    }
+
+    .chrono-time { font-weight: 700; color: var(--forest); min-width: 96px; }
+
+    .ebook-banner {
+      background: linear-gradient(135deg, #FFFDF9 0%, #FBF0DF 100%);
+      border: 2px solid var(--ochre);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      margin-top: 28px;
+    }
+
+    .rules-box {
+      background: var(--terracotta);
+      color: #fff;
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-top: 28px;
+    }
+
+    .rules-box h3 { margin-bottom: 10px; font-size: 1.15rem; }
+    .rules-box ul { padding-left: 18px; font-size: 0.92rem; }
+    .rules-box li { margin-bottom: 6px; }
+
+    .calendly-wrapper {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <div class="afro-strip"></div>
+
+  <div class="container">
+    <header>
+      <img src="logo.jpg" alt="Logo Dia's Batch" class="logo" />
+      <h1>Dia's Batch</h1>
+      <p class="subtitle">Batch Cooking Afro-Occidental à domicile — Tradimoderne</p>
+      <div class="badges">
+        <span class="badge">3 heures chrono</span>
+        <span class="badge">Dimanches uniquement</span>
+        <span class="badge">Zéro avance de courses</span>
+        <span class="badge">Cuisine organisée &amp; sereine</span>
+      </div>
+    </header>
+
+    <h2>Formules &amp; Tarifs</h2>
+    <div class="grid-3">
+      <div class="plan-card">
+        <div>
+          <div class="plan-header terracotta">ESSENTIEL • 130 €</div>
+          <div class="plan-body">
+            4 plats au choix (base 4 personnes)<br />
+            + planning semaine plastifié
+          </div>
+        </div>
+        <div class="plan-cta">
+          <a class="btn" href="https://wa.me/33752273283?text=Bonjour%20Dia%27s%20Batch%20!%20Je%20souhaite%20r%C3%A9server%20la%20formule%20ESSENTIEL%20(130%20%E2%82%AC)." target="_blank" rel="noopener">Réserver via WhatsApp</a>
+        </div>
+      </div>
+      <div class="plan-card">
+        <div>
+          <div class="plan-header forest">FAMILLE + GOÛTERS • 150 €</div>
+          <div class="plan-body">
+            4 plats + 1 base goûter maison<br />
+            (bouye, bissap, avoine ou dattes)<br />
+            + planning semaine
+          </div>
+        </div>
+        <div class="plan-cta">
+          <a class="btn btn-forest" href="https://wa.me/33752273283?text=Bonjour%20Dia%27s%20Batch%20!%20Je%20souhaite%20r%C3%A9server%20la%20formule%20FAMILLE%20%2B%20GO%C3%9BTERS%20(150%20%E2%82%AC)." target="_blank" rel="noopener">Réserver via WhatsApp</a>
+        </div>
+      </div>
+      <div class="plan-card">
+        <div>
+          <div class="plan-header ochre">SIGNATURE • 160 €</div>
+          <div class="plan-body">
+            4 plats + goûters + marinade minute<br />
+            préparée sur place<br />
+            + planning semaine
+          </div>
+        </div>
+        <div class="plan-cta">
+          <a class="btn" href="https://wa.me/33752273283?text=Bonjour%20Dia%27s%20Batch%20!%20Je%20souhaite%20r%C3%A9server%20la%20formule%20SIGNATURE%20(160%20%E2%82%AC)." target="_blank" rel="noopener">Réserver via WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-bar">
+      <strong>Hors courses</strong> • Paiement &amp; confirmation sur <strong>WhatsApp</strong><br />
+      Trajet : <strong>+10 €</strong> (zone proche) | <strong>+20 €</strong> (zone éloignée)<br />
+      <strong>Grandes familles (6–8 pers.) :</strong> 2 à 3 plats max en gros volume avec mutualisation (féculent commun, sauces/protéines complémentaires).
+    </div>
+
+    <div class="deadline-alert">
+      Important : toute réservation et acompte non validés / versés au <strong>mercredi 20h00</strong> sont considérés comme perdus (le créneau est libéré).
+    </div>
+
+    <h2>Catalogue Visuel &amp; Sélection</h2>
+    <div class="visual-card">
+      <img src="catalogue%20diasbatch.jpg" alt="Catalogue Dia's Batch" />
+      <div class="btn-row">
+        <a class="btn btn-outline" href="catalogue%20diasbatch.jpg" target="_blank" rel="noopener">Ouvrir le catalogue en grand</a>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="filterMenu('all', this)">Tout</button>
+        <button class="tab-btn" onclick="filterMenu('Afro', this)">Afro-Occidental</button>
+        <button class="tab-btn" onclick="filterMenu('Europe', this)">Européen</button>
+        <button class="tab-btn" onclick="filterMenu('Goûter', this)">Goûters</button>
+      </div>
+      <div>
+        <label for="peopleCount">Nombre de personnes : </label>
+        <select id="peopleCount" onchange="updateSummary()">
+          <option value="2">2 pers.</option>
+          <option value="4" selected>4 pers. (base)</option>
+          <option value="6">6 pers.</option>
+          <option value="8">8 pers.</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="menuGrid" class="menu-grid"></div>
+
+    <div class="summary-box">
+      <h3>Ta sélection (<span id="selectedCount">0</span> plat(s)) — Liste de courses estimée</h3>
+      <p id="emptyMsg" style="font-size:0.9rem; color:var(--text-muted);">Coche tes plats ci-dessus pour générer automatiquement la liste de courses ajustée au nombre de personnes.</p>
+      <ul id="shoppingList" class="shopping-list"></ul>
+      <div class="btn-row" style="justify-content:flex-start;">
+        <button class="btn btn-forest" onclick="sendWhatsApp()">Envoyer ma sélection sur WhatsApp</button>
+        <button class="btn" onclick="copyList()">Copier la liste</button>
+      </div>
+    </div>
+
+    <h2>Fiche Technique Matériel &amp; SOP 3h</h2>
+    <div class="visual-card">
+      <img src="materielclient.jpg" alt="Fiche technique matériel client Dia's Batch" />
+      <div class="btn-row">
+        <a class="btn btn-outline" href="materielclient.jpg" target="_blank" rel="noopener">Ouvrir la fiche technique en grand</a>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>Checklist à cocher avant l'arrivée (Client)</h3>
+        <label class="checklist-item"><input type="checkbox" /> <span><strong>Cuisson :</strong> 1 grand faitout (8L+ si 6–8 pers.), 1 casserole/faitout moyen, 2 plaques ou plats allant au four.</span></label>
+        <label class="checklist-item"><input type="checkbox" /> <span><strong>Préparation :</strong> 1 planche à découper propre, 1 saladier, torchons propres, évier dégagé.</span></label>
+        <label class="checklist-item"><input type="checkbox" /> <span><strong>Contenants :</strong> boîtes hermétiques propres (part frigo J+1..J+3 + congélation). Mise en boîte à la charge du client.</span></label>
+        <label class="checklist-item"><input type="checkbox" /> <span><strong>Base commune :</strong> huile, sel, poivre, citrons, oignons/ail.</span></label>
+        <p style="font-size:0.85rem; color:var(--forest); margin-top:10px;">
+          <strong>Ce que Dia's Batch apporte :</strong> mallette de couteaux pro, moules à goûters/cake si option, planning plastifié + étiquettes (x2 par plat mijoté).
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Rappel Chrono (3h max)</h3>
+        <div class="chrono-row"><span class="chrono-time">00:00–00:15</span><span>Installation &amp; briefing</span></div>
+        <div class="chrono-row"><span class="chrono-time">00:15–00:45</span><span>Découpe (chrono lancé)</span></div>
+        <div class="chrono-row"><span class="chrono-time">00:45–01:45</span><span>Four + marmites + féculent</span></div>
+        <div class="chrono-row"><span class="chrono-time">01:45–02:35</span><span>Finitions, goûter &amp; refroidissement</span></div>
+        <div class="chrono-row" style="border-bottom:none;"><span class="chrono-time">02:35–03:00</span><span>Nettoyage &amp; remise du planning</span></div>
+      </div>
+    </div>
+
+    <div class="ebook-banner">
+      <h3>Envie de tester la méthode chez toi ?</h3>
+      <p style="font-size:0.95rem; color:var(--text-muted); margin-bottom:14px;">
+        Le <strong>Carnet Dia's Batch</strong> (20+ recettes bases Afro &amp; Européennes, goûters Bouye/Bissap, timer batch cooking &amp; planner semaine) — <strong>19 €</strong>.
+      </p>
+      <div class="btn-row">
+        <a class="btn" href="https://wa.me/33752273283?text=Bonjour%2C%20je%20souhaite%20commander%20le%20carnet%20Dia%27s%20Batch%20%C3%A0%2019%20%E2%82%AC." target="_blank" rel="noopener">Commander sur WhatsApp (19 €)</a>
+      </div>
+    </div>
+
+    <div class="rules-box">
+      <h3>Règles &amp; Allergènes</h3>
+      <ul>
+        <li><strong>Validation &amp; acompte :</strong> toute réservation et acompte non validés / versés au <strong>mercredi 20h00</strong> sont perdus (créneau remis en disponibilité).</li>
+        <li><strong>Paiements :</strong> pour le moment, les réservations et règlements se font directement via <strong>WhatsApp</strong>.</li>
+        <li><strong>Zéro avance de courses :</strong> les courses sont à la charge du client (ou réglées à 100 % avant le vendredi midi si achat inclus).</li>
+        <li><strong>Contenants &amp; mise en boîte :</strong> à la charge du client.</li>
+        <li><strong>Allergènes fréquents :</strong> arachide, gluten, œufs, lait/lactose, poisson, crustacés, soja, sésame, moutarde.</li>
+      </ul>
+    </div>
+
+    <h2>Réserver un créneau du dimanche</h2>
+    <div class="calendly-wrapper">
+      <p style="font-size:0.95rem; color:var(--text-muted); margin-bottom:12px;">
+        1 à 2 créneaux ouverts par dimanche. <strong>Acompte et validation à régler via WhatsApp avant le mercredi 20h00</strong> (sinon créneau perdu).
+      </p>
+      <div class="calendly-inline-widget" data-url="https://calendly.com/diariyatand91/batch-cooking-seance" style="min-width:320px;height:680px;"></div>
+      <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+      <div class="btn-row">
+        <a class="btn btn-forest" href="https://calendly.com/diariyatand91/batch-cooking-seance" target="_blank" rel="noopener">Ouvrir Calendly dans un nouvel onglet</a>
+      </div>
+    </div>
+
+    <footer>
+      © 2026–2027 Dia's Batch • Cuisine tradimoderne organisée • Dimanches uniquement
+    </footer>
+  </div>
+
+  <script>
+    const dishes = [
+      { id: "A1", name: "Poulet Yassa (four)", type: "Afro", desc: "Poulet, oignons, moutarde, citrons", ingredients: [[4,"pièces","cuisses/hauts de cuisse de poulet"],[4,"pièces","oignons"],[2,"pièces","citrons"],[1,"c.à.s.","moutarde"]] },
+      { id: "A2", name: "Thiéboudienne rouge", type: "Afro", desc: "Poisson ou poulet, riz cassé, concentré de tomate, légumes", ingredients: [[600,"g","poisson blanc ou poulet"],[400,"g","riz cassé"],[2,"c.à.s.","concentré de tomate"],[2,"pièces","carottes"],[0.5,"pièce","chou"],[300,"g","patate douce ou manioc"]] },
+      { id: "A3", name: "Thiéboudienne blanc", type: "Afro", desc: "Poulet ou poisson, riz, herbes, légumes", ingredients: [[600,"g","poulet ou poisson"],[400,"g","riz"],[1,"pièce","poivron doux"],[2,"pièces","carottes"],[1,"pièce","courgette"]] },
+      { id: "A4", name: "Mafé léger", type: "Afro", desc: "Viande, pâte d'arachide, tomate, patate douce, carottes", ingredients: [[600,"g","viande (bœuf/poulet)"],[3,"c.à.s.","pâte d'arachide"],[2,"pièces","patates douces"],[2,"pièces","carottes"],[1,"pièce","oignon"]] },
+      { id: "A5", name: "Soupou Kandia", type: "Afro", desc: "Gombo, viande ou poisson fumé, tomate", ingredients: [[500,"g","gombo surgelé"],[500,"g","viande ou poisson fumé"],[2,"c.à.s.","concentré de tomate"],[1,"pièce","oignon"]] },
+      { id: "A6", name: "Yassa poisson (four)", type: "Afro", desc: "Pavés de poisson, oignons, citrons verts, olives", ingredients: [[4,"pièces","pavés de poisson"],[3,"pièces","oignons"],[2,"pièces","citrons verts"],[80,"g","olives vertes"]] },
+      { id: "A7", name: "Tiga Dégué Na", type: "Afro", desc: "Bœuf/agneau, pâte d'arachide, aubergine, gombo, tubercules", ingredients: [[500,"g","bœuf ou agneau"],[3,"c.à.s.","pâte d'arachide"],[1,"pièce","aubergine"],[200,"g","gombo"],[300,"g","manioc ou pomme de terre"]] },
+      { id: "A8", name: "Fakoye", type: "Afro", desc: "Viande, poudre de fakoye, épices douces", ingredients: [[500,"g","viande (bœuf ou agneau)"],[2,"c.à.s.","poudre de fakoye"],[1,"pièce","oignon"]] },
+      { id: "A9", name: "Salade Niébé", type: "Afro", desc: "Niébé, avocat, mangue ou tomates cerises, oignon rouge", ingredients: [[400,"g","niébé cuit"],[1,"pièce","avocat"],[150,"g","mangue ou tomates cerises"],[1,"pièce","oignon rouge"]] },
+      { id: "A10", name: "Ndolé / Épinards-arachide", type: "Afro", desc: "Épinards, crevettes ou poulet, pâte d'arachide", ingredients: [[500,"g","épinards surgelés"],[400,"g","crevettes ou poulet"],[3,"c.à.s.","pâte d'arachide"],[1,"pièce","oignon"]] },
+      { id: "A11", name: "Saka-Saka", type: "Afro", desc: "Feuilles de manioc, pâte d'arachide (opt.), poisson ou viande", ingredients: [[500,"g","feuilles de manioc"],[300,"g","poisson blanc ou fumé"],[2,"c.à.s.","pâte d'arachide"],[1,"pièce","poivron"]] },
+      { id: "E1", name: "Poulet rôti & légumes", type: "Europe", desc: "Volaille, courgettes, poivron, pommes de terre, herbes", ingredients: [[4,"pièces","morceaux de poulet"],[2,"pièces","courgettes"],[1,"pièce","poivron"],[500,"g","pommes de terre"]] },
+      { id: "E2", name: "Saumon / cabillaud papillote", type: "Europe", desc: "Pavés, aneth/ciboulette, tomates cerises, haricots verts", ingredients: [[4,"pièces","pavés de poisson"],[200,"g","tomates cerises"],[300,"g","haricots verts"]] },
+      { id: "E3", name: "Gratin patate douce & épinards", type: "Europe", desc: "Patates douces, épinards, crème légère, fromage râpé", ingredients: [[2,"pièces","patates douces"],[400,"g","épinards"],[20,"cl","crème légère"],[100,"g","fromage râpé"]] },
+      { id: "E4", name: "Pâtes pesto & poulet", type: "Europe", desc: "Pâtes complètes, dés de poulet, pesto, tomates cerises", ingredients: [[400,"g","pâtes complètes"],[400,"g","dés de poulet"],[4,"c.à.s.","pesto vert"],[200,"g","tomates cerises"]] },
+      { id: "E5", name: "Bol quinoa / boulgour", type: "Europe", desc: "Céréales, concombre, feta, pois chiches, olives", ingredients: [[250,"g","quinoa ou boulgour"],[1,"pièce","concombre"],[120,"g","feta"],[200,"g","pois chiches"],[80,"g","olives"]] },
+      { id: "E6", name: "Bolognaise maison", type: "Europe", desc: "Bœuf ou lentilles, coulis de tomate, carotte, herbes", ingredients: [[500,"g","bœuf ou lentilles"],[500,"g","coulis de tomate"],[1,"pièce","carotte"]] },
+      { id: "E7", name: "Dinde curry doux", type: "Europe", desc: "Dinde, lait de coco, poivrons, curry doux", ingredients: [[500,"g","dinde"],[25,"cl","lait de coco"],[2,"pièces","poivrons"]] },
+      { id: "E8", name: "Wok légumes & crevettes", type: "Europe", desc: "Crevettes, brocoli, carottes, sauce soja", ingredients: [[400,"g","crevettes"],[300,"g","brocoli"],[2,"pièces","carottes"],[2,"c.à.s.","sauce soja"]] },
+      { id: "E9", name: "Velouté carottes / potimarron", type: "Europe", desc: "Légumes racines, pomme de terre, crème ou coco", ingredients: [[800,"g","carottes ou potimarron"],[200,"g","pomme de terre"],[20,"cl","crème ou lait de coco"]] },
+      { id: "E10", name: "Quiche / frittata légumes-feta", type: "Europe", desc: "Œufs, crème, courgette/épinards, feta", ingredients: [[6,"pièces","œufs"],[20,"cl","crème"],[1,"pièce","courgette"],[120,"g","feta"]] },
+      { id: "G1", name: "Cookies / Sablés Bouye", type: "Goûter", desc: "Poudre de bouye (pain de singe)", ingredients: [[200,"g","farine"],[100,"g","beurre"],[80,"g","sucre"],[1,"pièce","œuf"],[2,"c.à.s.","poudre de bouye"]] },
+      { id: "G2", name: "Cookies / Sablés Bissap", type: "Goûter", desc: "Poudre de bissap (hibiscus)", ingredients: [[200,"g","farine"],[100,"g","beurre"],[85,"g","sucre"],[1,"pièce","œuf"],[2,"c.à.s.","poudre de bissap"]] },
+      { id: "G3", name: "Muffins banane-avoine (Bouye)", type: "Goûter", desc: "Bananes, flocons d'avoine, poudre de bouye", ingredients: [[2,"pièces","bananes"],[150,"g","flocons d'avoine"],[2,"pièces","œufs"],[1.5,"c.à.s.","poudre de bouye"]] },
+      { id: "G4", name: "Muffins banane-avoine (Bissap)", type: "Goûter", desc: "Bananes, flocons d'avoine, poudre de bissap", ingredients: [[2,"pièces","bananes"],[150,"g","flocons d'avoine"],[2,"pièces","œufs"],[1.5,"c.à.s.","poudre de bissap"]] },
+      { id: "G5", name: "Mini-cakes marbrés Bouye / Cacao", type: "Goûter", desc: "Cacao non sucré & poudre de bouye", ingredients: [[180,"g","farine"],[120,"g","sucre"],[3,"pièces","œufs"],[1,"pièce","yaourt nature"],[2,"c.à.s.","poudre de bouye"]] },
+      { id: "G6", name: "Mini-cakes Bissap / Coco", type: "Goûter", desc: "Noix de coco râpée & poudre de bissap", ingredients: [[180,"g","farine"],[120,"g","sucre"],[3,"pièces","œufs"],[40,"g","coco râpée"],[2,"c.à.s.","poudre de bissap"]] },
+      { id: "G7", name: "Energy balls Bouye-Sésame", type: "Goûter", desc: "Dattes, avoine, bouye, graines de sésame", ingredients: [[150,"g","dattes"],[100,"g","avoine"],[1.5,"c.à.s.","poudre de bouye"],[2,"c.à.s.","graines de sésame"]] },
+      { id: "G8", name: "Energy balls Bissap-Sésame", type: "Goûter", desc: "Dattes, avoine, bissap, graines de sésame", ingredients: [[150,"g","dattes"],[100,"g","avoine"],[1.5,"c.à.s.","poudre de bissap"],[2,"c.à.s.","graines de sésame"]] }
+    ];
+
+    const selected = new Set();
+    let currentFilter = "all";
+
+    function renderMenu() {
+      const grid = document.getElementById("menuGrid");
+      grid.innerHTML = "";
+      dishes
+        .filter(d => currentFilter === "all" || d.type === currentFilter)
+        .forEach(dish => {
+          const isChecked = selected.has(dish.id);
+          const tagClass = dish.type === "Afro" ? "tag-afro" : dish.type === "Europe" ? "tag-europe" : "tag-gouter";
+          const card = document.createElement("label");
+          card.className = "dish-card" + (isChecked ? " selected" : "");
+          card.innerHTML = `
+            <input type="checkbox" ${isChecked ? "checked" : ""} onchange="toggleDish('${dish.id}')" />
+            <div>
+              <div class="dish-title">${dish.name}<span class="dish-tag ${tagClass}">${dish.type}</span></div>
+              <div class="dish-desc">${dish.desc}</div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+    }
+
+    function filterMenu(type, btn) {
+      currentFilter = type;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderMenu();
+    }
+
+    function toggleDish(id) {
+      if (selected.has(id)) selected.delete(id);
+      else selected.add(id);
+      renderMenu();
+      updateSummary();
+    }
+
+    function getShoppingLines() {
+      const people = Number(document.getElementById("peopleCount").value);
+      const factor = people / 4;
+      const totals = {};
+      selected.forEach(id => {
+        const dish = dishes.find(d => d.id === id);
+        dish.ingredients.forEach(([qty, unit, label]) => {
+          const key = `${label}__${unit}`;
+          if (!totals[key]) totals[key] = { qty: 0, unit, label };
+          totals[key].qty += qty * factor;
+        });
+      });
+      return Object.values(totals).map(item => {
+        const rounded = Number.isInteger(item.qty) ? item.qty : item.qty.toFixed(1).replace(".0", "");
+        return `${rounded} ${item.unit} ${item.label}`.replace(/\s+/g, " ").trim();
+      });
+    }
+
+    function updateSummary() {
+      document.getElementById("selectedCount").textContent = selected.size;
+      const ul = document.getElementById("shoppingList");
+      const emptyMsg = document.getElementById("emptyMsg");
+      const lines = getShoppingLines();
+      ul.innerHTML = "";
+      emptyMsg.style.display = lines.length ? "none" : "block";
+      lines.forEach(line => {
+        const li = document.createElement("li");
+        li.textContent = line;
+        ul.appendChild(li);
+      });
+    }
+
+    function copyList() {
+      const lines = getShoppingLines();
+      if (!lines.length) return alert("Sélectionne d'abord au moins un plat.");
+      const people = document.getElementById("peopleCount").value;
+      const text = `Liste Dia's Batch (${people} pers.) :\n- ` + lines.join("\n- ");
+      navigator.clipboard.writeText(text).then(() => alert("Liste copiée !"));
+    }
+
+    function sendWhatsApp() {
+      if (!selected.size) return alert("Sélectionne d'abord au moins un plat.");
+      const people = document.getElementById("peopleCount").value;
+      const names = [...selected].map(id => dishes.find(d => d.id === id).name).join(", ");
+      const msg = `Bonjour Dia's Batch ! Je souhaite réserver une session (${people} pers.) avec : ${names}. Je note que la réservation et l'acompte doivent être validés avant mercredi 20h.`;
+      window.open(`https://wa.me/33752273283?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    renderMenu();
+  </script>
+</body>
+</html>
