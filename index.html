@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dia's Batch — Batch Cooking Afro-Occidental à domicile</title>
+  <title>Dia's Batch — Batch Cooking Afro-Occidental à domicile &amp; en Live</title>
   <style>
     :root {
       --bg-cream: #FAF5EC;
@@ -107,6 +107,34 @@
       width: 48px;
       background: linear-gradient(90deg, var(--ochre), var(--terracotta));
       display: inline-block;
+    }
+
+    .live-banner {
+      background: linear-gradient(135deg, #FFFDF9 0%, #F4F9F5 100%);
+      border: 2.5px solid var(--forest);
+      border-radius: 16px;
+      padding: 26px 20px;
+      text-align: center;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 14px rgba(35, 75, 48, 0.08);
+    }
+
+    .live-banner h3 {
+      font-size: 1.4rem;
+      color: var(--forest);
+      margin-bottom: 8px;
+    }
+
+    .live-pill {
+      display: inline-block;
+      background: var(--forest);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.4px;
     }
 
     .grid-3 {
@@ -388,16 +416,31 @@
     <header>
       <img src="logo.png" alt="Logo Dia's Batch" class="logo" />
       <h1>Dia's Batch</h1>
-      <p class="subtitle">Batch Cooking Afro-Occidental à domicile — Tradimoderne</p>
+      <p class="subtitle">Batch Cooking Afro-Occidental en Live &amp; à domicile — Tradimoderne</p>
       <div class="badges">
-        <span class="badge">3 heures chrono</span>
+        <span class="badge">Live 15h–18h (3h chrono)</span>
+        <span class="badge">1 domicile le matin max</span>
         <span class="badge">Dimanches uniquement</span>
         <span class="badge">Zéro avance de courses</span>
-        <span class="badge">Cuisine organisée &amp; sereine</span>
       </div>
     </header>
 
-    <h2>Formules &amp; Tarifs</h2>
+    <div class="live-banner">
+      <div class="live-pill">OFFRE PRIORITAIRE • BUDGET / ANTI-INFLATION</div>
+      <h3>LIVE Batch Cooking + Carnet PDF — 39,90 €</h3>
+      <p style="font-size:0.97rem; color:var(--text-muted); margin-bottom:10px;">
+        <strong>Cuisinez en direct depuis le confort de chez vous (créneau de référence : dimanche 15h–18h, 3h chrono)</strong>.<br />
+        Inclus : <strong>accès Live (places limitées)</strong> + <strong>liste de courses</strong> + <strong>lien de connexion</strong> + <strong>Carnet de recettes PDF complet (valeur 19 €)</strong>.
+      </p>
+      <p style="font-size:0.87rem; color:var(--terracotta-dark); margin-bottom:14px;">
+        <em>Créneau exact, lien du live et liste de courses envoyés après clôture le <strong>mercredi 20h00</strong>.</em>
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-forest" href="https://wa.me/33752273283?text=Bonjour%20Dia%27s%20Batch%20!%20Je%20souhaite%20r%C3%A9server%20ma%20place%20au%20LIVE%20%2B%20Carnet%20PDF%20(39%2C90%20%E2%82%AC)." target="_blank" rel="noopener">Réserver ma place Live (39,90 €)</a>
+      </div>
+    </div>
+
+    <h2>Formule à domicile (1 créneau le matin)</h2>
     <div class="grid-3">
       <div class="plan-card">
         <div>
@@ -408,7 +451,7 @@
           </div>
         </div>
         <div class="plan-cta">
-          <a class="btn" href="https://wa.me/33752273283?text=Bonjour%20Dia%27s%20Batch%20!%20Je%20souhaite%20r%C3%A9server%20la%20formule%20ESSENTIEL%20(130%20%E2%82%AC)." target="_blank" rel="noopener">Réserver via WhatsApp</a>
+          <a class="btn" href="https://wa.me/33752273283?text=Bonjour%20Dia%27s%20Batch%20!%20Je%20souhaite%20r%C3%A9server%20le%20cr%C3%A9neau%20matin%20ESSENTIEL%20(130%20%E2%82%AC)." target="_blank" rel="noopener">Réserver via WhatsApp</a>
         </div>
       </div>
       <div class="plan-card">
@@ -421,7 +464,7 @@
           </div>
         </div>
         <div class="plan-cta">
-          <a class="btn btn-forest" href="https://wa.me/33752273283?text=Bonjour%20Dia%27s%20Batch%20!%20Je%20souhaite%20r%C3%A9server%20la%20formule%20FAMILLE%20%2B%20GO%C3%9BTERS%20(150%20%E2%82%AC)." target="_blank" rel="noopener">Réserver via WhatsApp</a>
+          <a class="btn btn-forest" href="https://wa.me/33752273283?text=Bonjour%20Dia%27s%20Batch%20!%20Je%20souhaite%20r%C3%A9server%20le%20cr%C3%A9neau%20matin%20FAMILLE%20%2B%20GO%C3%9BTERS%20(150%20%E2%82%AC)." target="_blank" rel="noopener">Réserver via WhatsApp</a>
         </div>
       </div>
       <div class="plan-card">
@@ -434,13 +477,13 @@
           </div>
         </div>
         <div class="plan-cta">
-          <a class="btn" href="https://wa.me/33752273283?text=Bonjour%20Dia%27s%20Batch%20!%20Je%20souhaite%20r%C3%A9server%20la%20formule%20SIGNATURE%20(160%20%E2%82%AC)." target="_blank" rel="noopener">Réserver via WhatsApp</a>
+          <a class="btn" href="https://wa.me/33752273283?text=Bonjour%20Dia%27s%20Batch%20!%20Je%20souhaite%20r%C3%A9server%20le%20cr%C3%A9neau%20matin%20SIGNATURE%20(160%20%E2%82%AC)." target="_blank" rel="noopener">Réserver via WhatsApp</a>
         </div>
       </div>
     </div>
 
     <div class="info-bar">
-      <strong>Hors courses</strong> • Paiement &amp; confirmation sur <strong>WhatsApp</strong><br />
+      <strong>Hors courses</strong> • 1 seul batch cooking à domicile le matin • Paiement &amp; confirmation sur <strong>WhatsApp</strong><br />
       Trajet : <strong>+10 €</strong> (zone proche) | <strong>+20 €</strong> (zone éloignée)<br />
       <strong>Grandes familles (6–8 pers.) :</strong> 2 à 3 plats max en gros volume avec mutualisation (féculent commun, sauces/protéines complémentaires).
     </div>
@@ -508,19 +551,19 @@
       </div>
 
       <div class="card">
-        <h3>Rappel Chrono (3h max)</h3>
+        <h3>Rappel Chrono (3h max — avec goûter)</h3>
         <div class="chrono-row"><span class="chrono-time">00:00–00:15</span><span>Installation &amp; briefing</span></div>
-        <div class="chrono-row"><span class="chrono-time">00:15–00:45</span><span>Découpe (chrono lancé)</span></div>
-        <div class="chrono-row"><span class="chrono-time">00:45–01:45</span><span>Four + marmites + féculent</span></div>
+        <div class="chrono-row"><span class="chrono-time">00:15–00:45</span><span>Découpe mutualisée &amp; bases goûter</span></div>
+        <div class="chrono-row"><span class="chrono-time">00:45–01:45</span><span>Four + marmites + 1re fournée goûter</span></div>
         <div class="chrono-row"><span class="chrono-time">01:45–02:35</span><span>Finitions, goûter &amp; refroidissement</span></div>
         <div class="chrono-row" style="border-bottom:none;"><span class="chrono-time">02:35–03:00</span><span>Nettoyage &amp; remise du planning</span></div>
       </div>
     </div>
 
     <div class="ebook-banner">
-      <h3>Envie de tester la méthode chez toi ?</h3>
+      <h3>Envie de tester la méthode en solo ?</h3>
       <p style="font-size:0.95rem; color:var(--text-muted); margin-bottom:14px;">
-        Le <strong>Carnet Dia's Batch</strong> (20+ recettes bases Afro &amp; Européennes, goûters Bouye/Bissap, timer batch cooking &amp; planner semaine) — <strong>19 €</strong>.
+        Le <strong>Carnet Dia's Batch seul</strong> (20+ recettes bases Afro &amp; Européennes, goûters Bouye/Bissap, timer batch cooking &amp; planner semaine) — <strong>19 €</strong>.
       </p>
       <div class="btn-row">
         <a class="btn" href="https://wa.me/33752273283?text=Bonjour%2C%20je%20souhaite%20commander%20le%20carnet%20Dia%27s%20Batch%20%C3%A0%2019%20%E2%82%AC." target="_blank" rel="noopener">Commander sur WhatsApp (19 €)</a>
@@ -530,18 +573,18 @@
     <div class="rules-box">
       <h3>Règles &amp; Allergènes</h3>
       <ul>
-        <li><strong>Validation &amp; acompte :</strong> toute réservation et acompte non validés / versés au <strong>mercredi 20h00</strong> sont perdus (créneau remis en disponibilité).</li>
-        <li><strong>Paiements :</strong> pour le moment, les réservations et règlements se font directement via <strong>WhatsApp</strong>.</li>
+        <li><strong>Validation &amp; acompte :</strong> toute réservation et acompte non validés / versés au <strong>mercredi 20h00</strong> sont perdus.</li>
+        <li><strong>Paiements :</strong> pour le moment, les réservations et règlements passent directement par <strong>WhatsApp</strong> (envoi du lien, des horaires et de la liste de courses après validation).</li>
         <li><strong>Zéro avance de courses :</strong> les courses sont à la charge du client (ou réglées à 100 % avant le vendredi midi si achat inclus).</li>
         <li><strong>Contenants &amp; mise en boîte :</strong> à la charge du client.</li>
         <li><strong>Allergènes fréquents :</strong> arachide, gluten, œufs, lait/lactose, poisson, crustacés, soja, sésame, moutarde.</li>
       </ul>
     </div>
 
-    <h2>Réserver un créneau du dimanche</h2>
+    <h2>Réserver le créneau domicile du matin</h2>
     <div class="calendly-wrapper">
       <p style="font-size:0.95rem; color:var(--text-muted); margin-bottom:12px;">
-        1 à 2 créneaux ouverts par dimanche. <strong>Acompte et validation à régler via WhatsApp avant le mercredi 20h00</strong> (sinon créneau perdu).
+        1 seul créneau domicile ouvert le dimanche matin. <strong>Acompte et validation à régler via WhatsApp avant le mercredi 20h00</strong>.
       </p>
       <div class="calendly-inline-widget" data-url="https://calendly.com/diariyatand91/batch-cooking-seance" style="min-width:320px;height:680px;"></div>
       <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
@@ -554,7 +597,6 @@
       © 2026–2027 Dia's Batch • Cuisine tradimoderne organisée • Dimanches uniquement
     </footer>
   </div>
-
   <script>
     const dishes = [
       { id: "A1", name: "Poulet Yassa (four)", type: "Afro", desc: "Poulet, oignons, moutarde, citrons", ingredients: [[4,"pièces","cuisses/hauts de cuisse de poulet"],[4,"pièces","oignons"],[2,"pièces","citrons"],[1,"c.à.s.","moutarde"]] },
